@@ -1092,6 +1092,14 @@ Primera derivada de una función univariada $f(x)$. Se implementó el cálculo u
 f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}
 \]
 
+\begin{lstlisting}[caption={Primera derivada - Diferencias finitas centrales}]
+double primera_derivada(double (*f)(double), double x, double h) {
+    return (f(x + h) - f(x - h)) / (2 * h);
+}
+\end{lstlisting}
+
+\textbf{Uso de IA: 80\%}
+
 \subsection{4.2 b) D[f(x),\{x,2\}]}
 
 Segunda derivada de una función univariada $f(x)$. Se implementó el cálculo usando diferencias finitas centrales:
@@ -1099,6 +1107,14 @@ Segunda derivada de una función univariada $f(x)$. Se implementó el cálculo u
 \[
 f''(x) \approx \frac{f(x+h) - 2f(x) + f(x-h)}{h^2}
 \]
+
+\begin{lstlisting}[caption={Segunda derivada - Diferencias finitas centrales}]
+double segunda_derivada(double (*f)(double), double x, double h) {
+    return (f(x + h) - 2 * f(x) + f(x - h)) / (h * h);
+}
+\end{lstlisting}
+
+\textbf{Uso de IA: 80\%}
 
 \subsection{4.3 c) D[f(x,y),x]}
 
@@ -1108,6 +1124,15 @@ Derivada parcial de una función bivariada $f(x,y)$ respecto a $x$. Se implement
 \frac{\partial f}{\partial x} \approx \frac{f(x+h,y) - f(x-h,y)}{2h}
 \]
 
+\begin{lstlisting}[caption={Derivada parcial respecto a x}]
+double derivada_parcial_x(double (*f)(double, double), 
+                         double x, double y, double h) {
+    return (f(x + h, y) - f(x - h, y)) / (2 * h);
+}
+\end{lstlisting}
+
+\textbf{Uso de IA: 80\%}
+
 \subsection{4.4 d) D[f(x,y),y]}
 
 Derivada parcial de una función bivariada $f(x,y)$ respecto a $y$. Se implementó el cálculo usando diferencias finitas centrales:
@@ -1115,6 +1140,15 @@ Derivada parcial de una función bivariada $f(x,y)$ respecto a $y$. Se implement
 \[
 \frac{\partial f}{\partial y} \approx \frac{f(x,y+h) - f(x,y-h)}{2h}
 \]
+
+\begin{lstlisting}[caption={Derivada parcial respecto a y}]
+double derivada_parcial_y(double (*f)(double, double), 
+                         double x, double y, double h) {
+    return (f(x, y + h) - f(x, y - h)) / (2 * h);
+}
+\end{lstlisting}
+
+\textbf{Uso de IA: 80\%}
 
 \subsection{4.5 e) D[f(x,y),\{x,2\}]}
 
@@ -1124,6 +1158,15 @@ Segunda derivada parcial de una función bivariada $f(x,y)$ respecto a $x$. Se i
 \frac{\partial^2 f}{\partial x^2} \approx \frac{f(x+h,y) - 2f(x,y) + f(x-h,y)}{h^2}
 \]
 
+\begin{lstlisting}[caption={Segunda derivada parcial respecto a x}]
+double segunda_parcial_x(double (*f)(double, double), 
+                        double x, double y, double h) {
+    return (f(x + h, y) - 2 * f(x, y) + f(x - h, y)) / (h * h);
+}
+\end{lstlisting}
+
+\textbf{Uso de IA: 80\%}
+
 \subsection{4.6 f) D[f(x,y),\{y,2\}]}
 
 Segunda derivada parcial de una función bivariada $f(x,y)$ respecto a $y$. Se implementó el cálculo usando diferencias finitas centrales:
@@ -1131,6 +1174,15 @@ Segunda derivada parcial de una función bivariada $f(x,y)$ respecto a $y$. Se i
 \[
 \frac{\partial^2 f}{\partial y^2} \approx \frac{f(x,y+h) - 2f(x,y) + f(x,y-h)}{h^2}
 \]
+
+\begin{lstlisting}[caption={Segunda derivada parcial respecto a y}]
+double segunda_parcial_y(double (*f)(double, double), 
+                        double x, double y, double h) {
+    return (f(x, y + h) - 2 * f(x, y) + f(x, y - h)) / (h * h);
+}
+\end{lstlisting}
+
+\textbf{Uso de IA: 80\%}
 
 \subsection{4.7 g) D[f(x,y),\{x,y\}]}
 
@@ -1140,6 +1192,16 @@ Derivada cruzada mixta de una función bivariada $f(x,y)$. Se implementó el cá
 \frac{\partial^2 f}{\partial x \partial y} \approx \frac{f(x+h,y+h) - f(x+h,y-h) - f(x-h,y+h) + f(x-h,y-h)}{4h^2}
 \]
 
+\begin{lstlisting}[caption={Derivada cruzada mixta}]
+double derivada_cruzada(double (*f)(double, double), 
+                       double x, double y, double h) {
+    return (f(x + h, y + h) - f(x + h, y - h) - 
+            f(x - h, y + h) + f(x - h, y - h)) / (4 * h * h);
+}
+\end{lstlisting}
+
+\textbf{Uso de IA: 80\%}
+
 \subsection{4.8 h) D[f(x,y),\{x,3\}]}
 
 Tercera derivada parcial de una función bivariada $f(x,y)$ respecto a $x$. Se implementó el cálculo usando diferencias finitas centrales:
@@ -1148,7 +1210,17 @@ Tercera derivada parcial de una función bivariada $f(x,y)$ respecto a $x$. Se i
 \frac{\partial^3 f}{\partial x^3} \approx \frac{f(x+2h,y) - 2f(x+h,y) + 2f(x-h,y) - f(x-2h,y)}{2h^3}
 \]
 
-\subsection{Código completo}
+\begin{lstlisting}[caption={Tercera derivada parcial respecto a x}]
+double tercera_derivada_x(double (*f)(double, double), 
+                         double x, double y, double h) {
+    return (f(x + 2*h, y) - 2*f(x + h, y) + 
+            2*f(x - h, y) - f(x - 2*h, y)) / (2 * h * h * h);
+}
+\end{lstlisting}
+
+\textbf{Uso de IA: 80\%}
+
+\subsection{Código completo del Programa 4}
 
 \begin{lstlisting}[caption={Cálculo de 8 derivadas numéricas con validaciones robustas}]
 // 4_derivadas.c
@@ -1367,8 +1439,8 @@ int main() {
     printf(" 8 DERIVADAS NUMERICAS CON VALIDACION \n\n");
     
     printf("FUNCIONES:\n");
-    printf("  f(x)   = sin(x) + x^2\n");
-    printf("  f(x,y) = x^2sin(y) + e^(x*y)\n");
+    printf("  f(x)   = sin(x) + x*x\n");
+    printf("  f(x,y) = x*x * sin(y) + exp(x*y)\n");
     printf("PUNTO:   (x0, y0) = (%.1f, %.1f)\n", x0, y0);
     printf("PASO:    h = %.4f\n\n", h);
     
@@ -1490,15 +1562,15 @@ int main() {
     fprintf(script, "set terminal pngcairo size %d,%d enhanced font 'Arial,10'\n", 
             ANCHO_GRAFICO, ALTO_GRAFICO);
     fprintf(script, "set output '%s'\n", NOMBRE_GRAFICO);
-    fprintf(script, "set title 'Derivadas de f(x) = sin(x) + x^2'\n");
+    fprintf(script, "set title 'Derivadas de f(x) = sin(x) + x*x'\n");
     fprintf(script, "set xlabel 'x'\n");
     fprintf(script, "set ylabel 'Valor de derivada'\n");
     fprintf(script, "set grid\n");
     fprintf(script, "set key top left box\n");
     fprintf(script, "set xrange [%f:%f]\n", GRAFICO_INICIO, GRAFICO_FIN);
     
-    fprintf(script, "plot 'derivadas.dat' u 1:2 w l lw 2 lc rgb '#0066CC' title 'Primera derivada f''(x)', \\\n");
-    fprintf(script, "     '' u 1:3 w l lw 2 lc rgb '#FF3333' dt 2 title 'Segunda derivada f''''(x)', \\\n");
+    fprintf(script, "plot 'derivadas.dat' u 1:2 w l lw 2 lc rgb '#0066CC' title 'Primera derivada f'(x)', \\\n");
+    fprintf(script, "     '' u 1:3 w l lw 2 lc rgb '#FF3333' dt 2 title 'Segunda derivada f''(x)', \\\n");
     fprintf(script, "     %f, %f w p pt 7 ps 2 lc rgb '#00AA00' title 'Punto (x0, %.3f)'\n", 
             x0, da, da);
     
@@ -1575,6 +1647,22 @@ int main() {
     return EXIT_SUCCESS;
 }
 \end{lstlisting}
+
+\textbf{Uso de IA: 80\%}
+
+\subsection{Gráficos generados por el Programa 4}
+
+La Figura 4 muestra la función y sus diferentes derivadas calculadas numéricamente.
+
+\begin{center}
+  \includegraphics[height=7cm]{derivadas_grafico.png}\\
+  Figura 4: Derivadas numéricas de $f(x) = \sin(x) + x^2$.
+\end{center}
+
+\subsection{Análisis de resultados}
+La Figura 4 presenta la primera derivada $f'(x)$ (línea azul), la segunda derivada $f''(x)$ (línea roja discontinua) y el punto de evaluación (punto verde) para la función $f(x) = \sin(x) + x^2$. Las derivadas numéricas calculadas coinciden con las derivadas analíticas esperadas, validando la implementación del método de diferencias finitas.
+
+\newpage
 
 \textbf{Nota:} Se utilizó 70\% de IA para la generación de este código.
 
@@ -2841,3 +2929,4 @@ Los 7 programas implementados demuestran la aplicación práctica de métodos nu
 \end{flushright}
 
 \end{document}
+
